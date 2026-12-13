@@ -1,0 +1,114 @@
+/* ===========================================================
+   For havenpnk — flat, simple, one weird guy.
+   No JavaScript. Edit the message in index.html.
+   =========================================================== */
+
+:root {
+  --bg: #0d2b1e;      /* dark green */
+  --paper: #f3efe2;   /* card */
+  --ink: #14261c;
+  --frog: #46c28a;
+  --line: #07160e;
+  --pink: #f06a90;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); }
+
+body {
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  display: flex; justify-content: center;
+  padding: 1.2rem 1rem 3rem;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: min(92vw, 540px);
+  margin-top: 6.4rem;
+  position: relative;
+}
+
+/* ---------- the message ---------- */
+.card {
+  position: relative; z-index: 2;
+  background: var(--paper);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.5rem 1.6rem;
+  transform: rotate(-.8deg);
+  font-size: clamp(1rem, 3.9vw, 1.08rem);
+  line-height: 1.7;
+}
+.card h1 {
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-weight: normal;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1.1;
+  margin-bottom: .8rem;
+}
+.card p { margin-bottom: 1rem; }
+.card mark {
+  background: linear-gradient(transparent 55%, rgba(240,106,144,.55) 55%);
+  color: inherit; font-weight: 800; padding: 0 .1em;
+}
+.sign {
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-size: 1.5rem; text-align: right; margin: 1.2rem 0 0 !important;
+  transform: rotate(-2deg);
+}
+
+/* ---------- the weird guy ---------- */
+.peek {
+  position: absolute; z-index: 1;
+  right: 8%; top: -5.4rem;
+  width: 8.5rem; height: 6.6rem;
+  font-size: 16px;
+  animation: wiggle 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.guy {
+  position: absolute; left: 0; right: 0; top: 0; bottom: -1rem;
+  background: var(--frog);
+  border: 3px solid var(--line);
+  border-radius: 58% 42% 20% 20% / 85% 80% 20% 20%;
+}
+.eye {
+  position: absolute; background: #fff; border: 3px solid var(--line);
+  border-radius: 50%; overflow: hidden;
+}
+.eye i {
+  position: absolute; left: 50%; top: 50%; width: 42%; height: 42%;
+  margin: -21% 0 0 -21%; background: var(--line); border-radius: 50%;
+  animation: stare 6s ease-in-out infinite;
+}
+.eye.big  { left: 12%; top: 16%; width: 2.9rem; height: 2.9rem; }
+.eye.tiny { right: 14%; top: 34%; width: 1.1rem; height: 1.1rem; border-width: 2px; }
+.eye.tiny i { width: 50%; height: 50%; margin: -25% 0 0 -25%; animation: none; }
+.mouth {
+  position: absolute; left: 30%; top: 58%; width: 40%; height: .9rem;
+  border-bottom: 3px solid var(--line); border-radius: 0 0 50% 50%;
+  transform: rotate(-6deg);
+}
+.tongue {
+  position: absolute; left: 52%; top: calc(58% + .6rem); width: .7rem; height: .9rem;
+  background: var(--pink); border: 2px solid var(--line); border-radius: 0 0 50% 50%;
+  animation: blep 4s ease-in-out infinite;
+}
+.hand {
+  position: absolute; bottom: -1.2rem; width: 1.6rem; height: 1.1rem;
+  background: var(--frog); border: 3px solid var(--line); border-radius: 50% 50% 30% 30%;
+  z-index: 3;
+}
+.hand.l { left: 8%; transform: rotate(-12deg); }
+.hand.r { right: 6%; transform: rotate(10deg); }
+
+@keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes stare  { 0%, 35%, 100% { transform: translate(0, 0); } 45%, 60% { transform: translate(-.5rem, .3rem); } 70%, 90% { transform: translate(.3rem, .1rem); } }
+@keyframes blep   { 0%, 55%, 100% { transform: scaleY(.55); } 65%, 90% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
